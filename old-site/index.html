@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Street A&R Mixshow</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/player.css">
+    <link rel="icon" href="images/logo.png" type="image/png">
+    <script src="https://code.jquery.com/jquery-4.0.0.slim.min.js" integrity="sha256-8DGpv13HIm+5iDNWw1XqxgFB4mj+yOKFNb+tHBZOowc=" crossorigin="anonymous"></script>
+</head>
+<body>
+    <header>
+        <div class="site-title">The Street A&R Mixshow</div>
+        <div class="header-logo-container">
+            <img class="header-logo" src="images/logo.png" alt="The Street A&R Mixshow Logo">
+        </div>
+        <button class="nav-button">Menu</button>
+        <section id="navigation" class="page-section">
+        
+        </section>
+    </header>
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h2>Sign In</h2>
+            <form id="login-form">
+                <input type="email" placeholder="Email" required><br />
+                <input type="password" placeholder="Password" required><br />
+                <button type="submit">Sign In</button>
+            </form>
+            <p>Don't have an account? <a id="sign-up-button" href="#signup">Create one</a></p>
+        </div>
+    </div>
+
+    <div id="signup-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h2>Create Profile</h2>
+            <form id="signup-form">
+                <input type="text" placeholder="Username" required><br/>
+                <input type="email" placeholder="Email" required><br/>
+                <input type="password" placeholder="Password" required><br/>
+                <button type="submit">Create Account</button>
+            </form>
+        </div>
+    </div>
+
+    <main>
+        <section id = "homepage-body" class="page-section">
+            <div class="container">
+                <!--<img src="images/logo.png" alt="Street A&R Mixshow" class="homepage-center-logo"> -->
+                <div class="player">
+                <h1>🎵 Street A&R Mixshow</h1>
+        
+                <div class="song-info">
+                    <div class="song-title">Newest Episode</div>
+                    <!--<div class="song-artist">Artist name</div>-->
+                </div>
+
+                <audio id="audioPlayer" controls></audio>
+
+                <div class="controls">
+                    <button id="playBtn">Play</button>
+                    <button id="pauseBtn">Pause</button>
+                    <button id="stopBtn">Stop</button>
+                </div>
+
+                <div class="playlist" id="playlist"></div>
+            </div>
+            </div>
+        </section>
+                <!--
+                <form class="email-form
+        </section>
+        <section id="radio" class="page-section"">
+            <h1>Radio</h1>
+            div class="video-container">
+                <div id="livestream" class="livestream-16-9">
+                    <img src="images/logo.png" alt="The Street A&R Mixshow Logo" id="logo">
+                    <video id="video-player" style="display:none;" controls></video>
+                </div>
+            </div>
+            <div class="comments-section">
+                <h3>Live Comments</h3>
+                <div id="comments-list" class="comments-list"></div>
+                <form id="comment-form">
+                    <textarea placeholder="Leave a comment..." required></textarea>
+                    <button type="submit">Post Comment</button>
+                </form>
+            </div>
+        </section>-->
+
+        
+        <footer>
+            <section id="socials" class="page-section"></section>
+                
+                <div class="social soical-links"> 
+                    <a href="https://instagram.com/streetaandrmixshow" title="Instagram">IG</a>
+                    <!--<a href="https://twitter.com/streetaandrmixshow" title="Twitter">𝕏</a>
+                    <a href="#" title="YouTube">YT</a>-->
+                </div>
+               
+                
+            </section>
+            <section id="copyright" class="page-section">
+                <p>&copy; 2026 The Street A&R Mixshow. All rights reserved.</p>
+            </section>
+            
+        </footer>
+    </main>
+    <script src="js/nav.js"></script>
+    <script src="js/player.js"></script>
+    <script src="js/user-services.js"></script>
+    <script src="js/livestream.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

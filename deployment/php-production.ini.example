@@ -1,0 +1,7 @@
+; Example for the actual production PHP SAPI (FPM, Apache module, etc.).
+; Merge into the active system/SAPI configuration, outside the document root.
+display_errors = Off
+display_startup_errors = Off
+log_errors = On
+error_reporting = E_ALL
+; Configure error_log in the real environment to a protected, writable sink.

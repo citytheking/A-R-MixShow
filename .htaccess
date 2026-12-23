@@ -1,0 +1,9 @@
+# Apache 2.4 fallback for the repository's known upload URL trees.
+# This file must be administrator-owned, not writable by upload handlers.
+# See deployment/README.md: server configuration must also prohibit child
+# .htaccess files, and must force static handling for allowed media.
+RewriteEngine On
+
+# Only ordinary, single-extension media filenames in non-hidden directories
+# are allowed. This also rejects PATH_INFO, dotfiles and double extensions.
+RewriteRule "^(?:php/uploads|submissions_files|images/profilepictures|php/functions/images/profilepictures|old-site/images/profilepictures|old-site/php/images/profilepictures|episodes|songs/weeklyplaylist)(?:/(?!(?:[^./]+/)*[^./]+\.(?:jpg|jpeg|png|gif|webp|mp3|wav|m4a|mp4|mov|aac|ogg|ogv)$).*)?$" - [F,NC]

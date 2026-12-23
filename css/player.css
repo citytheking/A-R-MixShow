@@ -1,0 +1,270 @@
+.song-info { 
+    text-align: center; 
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    border: #AC1818 solid 2px;
+    border-radius: 10px;
+    padding: 0 1em;
+    background-color: #333;
+    justify-content: space-between;
+}
+.song-title { 
+    font-size: 18px; 
+    font-weight: bold; 
+    color: #AC1818; 
+    float: left;
+    overflow: hidden;
+    white-space: nowrap;
+}
+.song-title p {
+    color: #AC1818; 
+    display: inline-block;
+    font-family: "Press Start 2P", system-ui;
+    /*font-weight: 400;
+    font-style: normal;*/
+    margin-left: 50%;
+    animation: simple-marquee 12s linear infinite;
+}
+
+@keyframes simple-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-100%); /* Stop when text completely clears left edge */
+  }
+}
+/*
+.song-artist { 
+    font-size: 14px; 
+    color: #666; 
+    margin-top: 5px; 
+}*/
+#audioPlayer { 
+    width: 100%; 
+    margin: 1em auto; 
+    display: none;
+}
+#videoPlayer {
+    width: 100%;
+    object-fit: cover;
+    display: none;
+}
+/*
+#video-screen {
+    position: relative;
+    width: 100%;
+    object-fit: cover;
+    /*padding-bottom:  56.25%; */ /* 16:9 aspect ratio */
+    /*overflow: hidden;
+    display: none;
+}*/
+
+#live-container {
+    width: 100%;
+    height: auto;
+    margin: 1em auto;
+    display: none;
+}
+#song-visualizer {
+    width: 100%;
+    height: auto;
+    margin: 0 auto;
+    display: none;
+    z-index: 6;
+    pointer-events: none;
+}
+#radio-page{
+    display: flex;
+    flex-direction: column;
+}
+
+#radio-container{
+    width: 100%;
+    display:flex;
+    flex-direction: row;
+    margin: 1em auto;
+}
+.playlist-title{
+    text-transform: uppercase;
+    font-family: "Audiowide", sans-serif;
+}
+#the-big-screen {
+    position: relative;
+    /*
+    width:400px;
+    height: 225px;
+    */
+    width:60%;
+    height: auto;
+    aspect-ratio: 16 / 9;;
+    min-height: 225px;
+    min-width: 400px;
+    overflow: hidden;
+    background-color: lightslategray;
+    border: #AC1818 solid 2px;
+}
+#the-big-screen iframe {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%); /* Centers the iframe perfectly */
+}
+#playlist{
+    flex:1;
+}
+.controls { 
+    display: flex; 
+    gap: 10px; 
+    margin-bottom: 20px; 
+    justify-content: center;
+}
+
+.control-btn { 
+    flex: 1; 
+    padding: 10px; 
+    border: none; 
+    border-radius: 5px; 
+    background: #333; 
+    color: white; 
+    cursor: pointer; 
+    font-weight: bold;
+    text-transform: uppercase; 
+    font-family: "Audiowide", sans-serif;
+}
+.control-btn-on{
+    background-color: #AC1818;
+}
+
+.control-btn:hover { 
+    /*background: #AC1818; */
+}
+
+.img-btn { 
+    background:none;
+    border:none;
+    cursor:pointer;
+    padding: 0;
+}
+.img-btn img {
+    display: block;
+    margin: auto;
+    width: 100%;
+    height: auto;
+}
+
+.btn-off {
+    /*background: gray;*/
+    filter: grayscale(100%);
+}
+.btn-on:hover {
+    /*background: gray;*/
+}
+.song-art { 
+    width: 40%;
+    margin: 0 auto;
+}
+#share-button{
+    width:3em;
+    height: auto;
+    cursor: pointer;
+}
+.song-description {
+    color: white;
+}
+.playlist { max-height: 200px; overflow-y: auto; margin-bottom: 20px; }
+.song-item, .episode-item, .video-item { 
+    font-family: "Handjet", sans-serif;
+    color:white; 
+    padding: .5em; 
+    background: #333; 
+    cursor: pointer; 
+    display: flex; 
+    justify-content: center; 
+}
+.song-item:hover, .episode-item:hover { color: #AC1818; }
+.song-item.active, .episode-item.active { background: #AC1818; color: white; }
+.song-item span{
+    text-align: center;
+}
+/*.download-btn { background: #28a745; padding: 8px 15px; font-size: 12px; }
+.download-btn:hover { background: #218838; }*/
+.progress { margin: 10px 0; }
+input[type="range"] { width: 100%; }
+/* Comments */
+#share-iframe {
+    width: 100%;
+    height: 100px;
+}
+#share-url {
+    width: 100%;
+    height: 30px;
+}
+#close-share-modal {
+    color: lightgray;
+}
+
+#social-share-buttons {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 10px;
+    flex-direction: column;
+}
+@media only screen and (max-width: 768px) {
+    #radio-container{
+        flex-direction: column;
+        order: 4;
+    }
+    .controls{
+        margin:0;
+    }
+    #the-big-screen {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 9;
+        min-height: 0;
+        min-width: 0;
+    }
+    #player-controls{
+        order: 3;
+    }
+    .song-description{
+        order: 5;
+    }
+    .playlist { max-height: unset; }
+    .song-title { font-size: 16px; }
+    /*
+    .control-btn { padding: 8px; font-size: 14px; width: 15%; }
+    */
+    .container { padding: 0; }
+    .controls{
+        gap: auto;
+    }
+    .control-btn{
+        padding:1em;
+        width: 100%;
+    }
+    #player-controls{
+        order: 3;
+    }
+    #top-menu{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    #main-comment-button{
+        width: 20%;
+        bottom: 3em;
+    }
+}
+
+/* Textarea character counter */
+.char-count {
+    font-size: 12px;
+    color: #ddd;
+    margin-top: 6px;
+}
+.char-count.over { color: #ff6b6b; font-weight: bold; }

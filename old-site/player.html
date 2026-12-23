@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Player</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; display: flex; justify-content: center; align-items: center; }
+        .player { background: white; border-radius: 10px; padding: 30px; width: 400px; box-shadow: 0 8px 16px rgba(0,0,0,0.3); }
+        h1 { text-align: center; margin-bottom: 20px; color: #333; }
+        .song-info { text-align: center; margin-bottom: 20px; }
+        .song-title { font-size: 18px; font-weight: bold; color: #667eea; }
+        .song-artist { font-size: 14px; color: #666; margin-top: 5px; }
+        #audioPlayer { width: 100%; margin: 20px 0; }
+        .controls { display: flex; gap: 10px; margin-bottom: 20px; }
+        button { flex: 1; padding: 10px; border: none; border-radius: 5px; background: #667eea; color: white; cursor: pointer; font-weight: bold; }
+        button:hover { background: #764ba2; }
+        .playlist { max-height: 200px; overflow-y: auto; margin-bottom: 20px; }
+        .song-item { padding: 10px; background: #f5f5f5; margin-bottom: 5px; border-radius: 5px; cursor: pointer; display: flex; justify-content: space-between; }
+        .song-item:hover { background: #e0e0e0; }
+        .song-item.active { background: #667eea; color: white; }
+        .download-btn { background: #28a745; padding: 8px 15px; font-size: 12px; }
+        .download-btn:hover { background: #218838; }
+        .progress { margin: 10px 0; }
+        input[type="range"] { width: 100%; }
+    </style>
+</head>
+<body>
+    <div class="player">
+        <h1>🎵 Music Player</h1>
+        
+        <div class="song-info">
+            <div class="song-title">Select a song</div>
+            <div class="song-artist">Artist name</div>
+        </div>
+
+        <audio id="audioPlayer" controls></audio>
+
+        <div class="controls">
+            <button id="playBtn">Play</button>
+            <button id="pauseBtn">Pause</button>
+            <button id="stopBtn">Stop</button>
+        </div>
+
+        <div class="playlist" id="playlist"></div>
+
+        <button id="downloadBtn" class="download-btn" style="width: 100%;">💾 Download - $0.99</button>
+    </div>
+
+    <script>
+        $(document).ready(function() {
+            const songs = [
+                { id: 1, title: 'Summer Vibes', artist: 'Artist One', url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3' },
+                { id: 2, title: 'Night Dreams', artist: 'Artist Two', url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3' },
+                { id: 3, title: 'Electric Flow', artist: 'Artist Three', url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3' }
+            ];
+
+            let currentSong = null;
+            const audio = $('#audioPlayer')[0];
+            const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+
+            // Load playlist
+            songs.forEach(song => {
+                $('#playlist').append(`
+                    <div class="song-item" data-id="${song.id}">
+                        <span>${song.title} - ${song.artist}</span>
+                        <button class="download-btn">Buy</button>
+                    </div>
+                `);
+            });
+
+            // Select song
+            $(document).on('click', '.song-item', function() {
+                const id = $(this).data('id');
+                currentSong = songs.find(s => s.id === id);
+                audio.src = currentSong.url;
+                $('.song-item').removeClass('active');
+                $(this).addClass('active');
+                $('.song-title').text(currentSong.title);
+                $('.song-artist').text(currentSong.artist);
+                audio.play();
+            });
+
+            // Controls
+            $('#playBtn').click(() => audio.play());
+            $('#pauseBtn').click(() => audio.pause());
+            $('#stopBtn').click(() => { audio.pause(); audio.currentTime = 0; });
+
+            // Download
+            $('#downloadBtn').click(() => {
+                if (currentSong) alert(`Purchase: ${currentSong.title} for $0.99`);
+                else alert('Please select a song first');
+            });
+        });
+    </script>
+</body>
+</html>

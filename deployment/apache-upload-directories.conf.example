@@ -1,0 +1,45 @@
+# Apache 2.4 virtual-host/server context EXAMPLE, not automatically loaded.
+# Replace /srv/example/site with the real canonical filesystem document root.
+# Duplicate/adapt for every real upload path, alias target and virtual host.
+# Root .htaccess requires mod_rewrite and FileInfo overrides at the site root.
+# This block must NOT cover the root .htaccess or application PHP endpoints.
+<Directory "/srv/example/site/php/uploads">
+    AllowOverride None
+    Options -ExecCGI -Indexes -Includes -MultiViews
+    SetHandler default-handler
+</Directory>
+<Directory "/srv/example/site/submissions_files">
+    AllowOverride None
+    Options -ExecCGI -Indexes -Includes -MultiViews
+    SetHandler default-handler
+</Directory>
+<Directory "/srv/example/site/images/profilepictures">
+    AllowOverride None
+    Options -ExecCGI -Indexes -Includes -MultiViews
+    SetHandler default-handler
+</Directory>
+<Directory "/srv/example/site/php/functions/images/profilepictures">
+    AllowOverride None
+    Options -ExecCGI -Indexes -Includes -MultiViews
+    SetHandler default-handler
+</Directory>
+<Directory "/srv/example/site/old-site/images/profilepictures">
+    AllowOverride None
+    Options -ExecCGI -Indexes -Includes -MultiViews
+    SetHandler default-handler
+</Directory>
+<Directory "/srv/example/site/old-site/php/images/profilepictures">
+    AllowOverride None
+    Options -ExecCGI -Indexes -Includes -MultiViews
+    SetHandler default-handler
+</Directory>
+<Directory "/srv/example/site/episodes">
+    AllowOverride None
+    Options -ExecCGI -Indexes -Includes -MultiViews
+    SetHandler default-handler
+</Directory>
+<Directory "/srv/example/site/songs/weeklyplaylist">
+    AllowOverride None
+    Options -ExecCGI -Indexes -Includes -MultiViews
+    SetHandler default-handler
+</Directory>

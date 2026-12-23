@@ -1,0 +1,253 @@
+#navigation nav ul {
+    flex-direction: column;
+    align-items: center;
+    display: none;
+    text-align: center;
+    width: 100%;
+}
+#navigation nav ul li {
+    margin: 0 auto;
+    padding: 1em;
+}
+header .nav-button {
+    display: block;
+    margin: 0 auto;
+    background: #333;
+    color: #fff;
+    border: none;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+}
+
+#episodes-management-page, #playlist-management-page, #youtube-management-page {
+    display: flex;
+    flex-direction: row;
+ }
+#episode-upload-form, #song-upload-form, #video-upload-form {
+    width: 50%;
+    margin: 1em;
+    padding: 1em;
+    box-sizing: border-box;
+}
+#episode-edit-form, #song-edit-form, #video-edit-form {
+    width: 50%;
+    margin: 1em;
+    padding: 1em;
+    box-sizing: border-box;
+}
+.edit-form input[type="text"], .edit-form textarea {
+    width: 100%;
+    margin-bottom: .3em;
+}
+.gas-item-list {
+   overflow-y: auto;
+}
+.gas-list-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.5em;
+    padding: 0.3em;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    width: 100%;
+    flex-wrap: wrap;
+    background-color: black;
+    color: white;
+    cursor:pointer;
+}
+.episode-item-art, .song-item-art, .video-item-art {
+    width: 2em;
+}
+.edit-episode-button, .edit-song-button, .edit-video-button {
+    width:10%;
+    cursor: pointer;
+}
+.gas-download-button {
+    display: inline-block;
+    width: 10%;
+    max-width: 3em;
+    cursor: pointer;
+}
+.gas-download-button img {
+    display: block;
+    width: 100%;
+}
+.gas-download-button:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+#deleteepisodes, #deletesongs, #delete-selected-videos, #deletemixtapes, #deleteinterviews {
+    width:10%;
+    cursor: pointer;
+}
+.add-episode-timestamp-button{
+    width: 10%;
+    cursor: pointer;
+}
+.edit-timestamp-button {
+    width: 10%;
+    cursor: pointer;
+}
+.delete-timestamp-button {
+    width: 10%;
+    cursor: pointer;
+}
+.dropzone{
+    width:100%;
+}
+
+/* Admin layout: keep the menu compact and forms usable at every width. */
+.gas-admin {
+    background: #101114;
+    color: #f5f5f6;
+    font-family: system-ui, sans-serif;
+}
+.gas-admin header {
+    position: relative;
+    padding: .8rem clamp(1rem, 3vw, 2rem);
+    border-bottom: 1px solid #383a40;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem 1rem;
+    justify-content: space-between;
+}
+.gas-admin .header-logo-container { width: auto; }
+.gas-admin .header-logo { width: 5.5rem; }
+.gas-admin header .nav-button {
+    margin: 0 0 0 auto;
+    min-height: 44px;
+    padding: .65rem 1.15rem;
+    border: 1px solid #6c6d73;
+    border-radius: .65rem;
+    background: #25272c;
+}
+.gas-admin #navigation { flex-basis: 100%; }
+.gas-admin #navigation nav { width: 100%; padding: 0; }
+.gas-admin #navigation nav ul {
+    flex-direction: row;
+    justify-content: center;
+    align-items: stretch;
+    flex-wrap: wrap;
+    gap: .4rem;
+    margin: 0;
+    padding: .4rem 0;
+}
+.gas-admin #navigation nav ul li { margin: 0; padding: 0; }
+.gas-admin #navigation nav ul a {
+    display: block;
+    text-align: center;
+    padding: .7rem .9rem;
+    border-radius: .5rem;
+    font: 600 .85rem system-ui, sans-serif;
+    letter-spacing: .02em;
+}
+.gas-admin #navigation nav ul a:hover,
+.gas-admin #navigation nav ul .active-page a { background: #a51f2b; color: #fff; }
+.gas-admin > h1 { max-width: 1440px; margin: 1.5rem auto 0; padding: 0 clamp(1rem, 3vw, 2rem); color: #fff; font-family: "Audiowide", sans-serif; font-size: clamp(1.5rem, 3vw, 2.2rem); }
+.gas-admin > .page {
+    width: calc(100% - 2rem);
+    max-width: 1408px;
+    margin: 1rem auto 2rem;
+    padding: clamp(1rem, 2vw, 1.5rem);
+    border: 1px solid #35373d;
+    border-radius: 1rem;
+    background: #1b1d22;
+    gap: 1rem;
+    min-width: 0;
+}
+.gas-admin #player-page { background: #fff; color: #222; }
+.gas-admin #player-page > h2, .gas-admin #player-page > p,
+.gas-admin #player-page .playlist-title { color: #222; }
+.gas-admin #dashboard-page > h2, .gas-admin #dashboard-page > p { color: #fff; }
+.gas-admin #users-management-page > h2, .gas-admin #users-management-page > p { color: #fff; }
+.gas-admin #episodes-management-page,
+.gas-admin #mixtapes-management-page,
+.gas-admin #interviews-management-page,
+.gas-admin #playlist-management-page,
+.gas-admin #youtube-management-page { flex-direction: row; flex-wrap: wrap; align-items: flex-start; }
+.gas-admin .page > .edit-section {
+    flex: 1 1 25rem;
+    min-width: 0;
+    width: auto;
+    margin: 0;
+}
+.gas-admin .edit-section {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: .45rem;
+    padding: clamp(1rem, 2vw, 1.5rem);
+    border: 1px solid #d6d8dd;
+    border-radius: .8rem;
+    background: #f6f7f9;
+    color: #22242a;
+    text-align: left;
+}
+.gas-admin .edit-section h2 { margin: 0 0 .4rem; color: #202127; font-size: 1.25rem; }
+.gas-admin .edit-section br { display: none; }
+.gas-admin label, .gas-admin .gas-field-label { font-weight: 650; font-size: .9rem; }
+.gas-admin label > input:not([type="checkbox"]):not([type="radio"]),
+.gas-admin label > textarea, .gas-admin label > select { display: block; margin-top: .3rem; }
+.gas-admin .upload-form-timestamps label { display: flex; flex-direction: column; min-width: 0; }
+.gas-admin input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+.gas-admin textarea, .gas-admin select {
+    box-sizing: border-box;
+    max-width: 100%;
+    min-height: 44px;
+    margin: 0;
+    padding: .65rem .75rem;
+    border: 1px solid #9a9da6;
+    border-radius: .5rem;
+    background: #fff;
+    color: #1b1d22;
+    font: inherit;
+    text-align: left;
+}
+.gas-admin .edit-section input[type="text"], .gas-admin .edit-section input[type="email"],
+.gas-admin .edit-section input[type="password"], .gas-admin .edit-section textarea { width: 100%; }
+.gas-admin textarea { min-height: 7rem; resize: vertical; }
+.gas-admin input[type="checkbox"], .gas-admin input[type="radio"] { width: 1.2rem; height: 1.2rem; accent-color: #a51f2b; }
+.gas-admin button { min-height: 44px; border-radius: .5rem; padding: .65rem 1rem; }
+.gas-admin button:hover { transform: none; filter: brightness(1.12); }
+.gas-admin :focus-visible { outline: 3px solid #e57738; outline-offset: 3px; }
+.gas-admin .dropzone { min-height: 100px; border: 2px dashed #9a9da6; border-radius: .65rem; background: #fff; color: #333; }
+.gas-admin .gas-list-item { gap: .65rem; padding: .75rem; border: 1px solid #45474d; border-radius: .6rem; background: #24262b; }
+.gas-admin .mail-item { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; padding: .75rem 0; border-top: 1px solid #d6d8dd; overflow-wrap: anywhere; }
+.gas-admin .mail-item > label:first-child { flex: 1 1 16rem; }
+.gas-admin .gas-list-item .gas-item-art,
+.gas-admin .gas-list-item img[class$="-item-art"] { width: 3rem; height: 3rem; object-fit: cover; border-radius: .35rem; }
+.gas-admin .gas-list-item .gas-item-button,
+.gas-admin .gas-list-item img[class*="edit-"][class*="-button"],
+.gas-admin .gas-download-button, .gas-admin .add-episode-timestamp-button { width: 2.5rem; max-width: 2.5rem; }
+.gas-admin .gas-list-item .gas-item-button { cursor: pointer; }
+.gas-admin #deleteepisodes, .gas-admin #deletesongs, .gas-admin #delete-selected-videos,
+.gas-admin #deletemixtapes, .gas-admin #deleteinterviews { width: 2.75rem; max-width: 100%; }
+.gas-admin #submissions-manage, .gas-admin #user-list { max-width: 100%; overflow-x: auto; }
+.gas-admin #submissions-table { min-width: 42rem; color: #000; }
+.gas-admin #submissions-table th, .gas-admin #submissions-table td { padding: .65rem; border-bottom: 1px solid #d4d5da; text-align: left; }
+.gas-admin #submissions-table a { color: #000; }
+.gas-admin .modal { position: fixed; inset: 0; width: 100%; max-height: 100dvh; padding: 1rem; overflow-y: auto; align-items: flex-start; }
+.gas-admin .modal-content { position: relative; width: min(100%, 46rem); max-height: calc(100dvh - 2rem); margin: auto; overflow-y: auto; padding: 1.5rem; border: 1px solid #46484e; border-radius: .9rem; background: #25272c; color: #fff; }
+.gas-admin .modal-content .close-button { position: sticky; float: right; top: 0; left: auto; margin: -.5rem -.3rem .5rem .5rem; padding: .25rem .65rem; background: #25272c; color: #ff7b82; }
+.gas-admin .modal-content form { display: flex; flex-direction: column; align-items: stretch; gap: .45rem; }
+.gas-admin .modal-content form br { display: none; }
+.gas-admin .modal-content .edit-section { color: #22242a; }
+.gas-admin #signup-form, .gas-admin #login-form, .gas-admin #forgot-password-form {
+    max-height: none;
+    padding: 1rem;
+    color: #fff;
+}
+.gas-admin #signup-form label, .gas-admin #login-form label, .gas-admin #forgot-password-form label { margin-top: .5rem; }
+.gas-admin #signup-form h2, .gas-admin #login-form h2, .gas-admin #forgot-password-form h2 { font-size: 1.4rem; }
+.gas-admin .form-message { overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+    .gas-admin > .page { width: calc(100% - 1rem); margin: .5rem auto 1rem; padding: .75rem; }
+    .gas-admin .page > .edit-section { flex-basis: 100%; }
+    .gas-admin #navigation nav ul { flex-direction: column; }
+    .gas-admin #navigation nav ul li { width: 100%; text-align: center; }
+    .gas-admin .modal { padding: .5rem; }
+    .gas-admin .modal-content { max-height: calc(100dvh - 1rem); padding: 1rem; }
+}

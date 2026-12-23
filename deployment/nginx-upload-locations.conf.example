@@ -1,0 +1,14 @@
+# Example SERVER-context locations, not a complete server configuration.
+# Assumes the application is mounted at / and uses this server's root, not
+# alias. Place both locations before every other regex location, including PHP.
+# Audit ^~ prefixes, rewrites, aliases and other virtual hosts separately.
+# The media location must remain static: do not add FastCGI, proxy or CGI.
+location ~* ^/(?:php/uploads|submissions_files|images/profilepictures|php/functions/images/profilepictures|old-site/images/profilepictures|old-site/php/images/profilepictures|episodes|songs/weeklyplaylist)/(?:[^./]+/)*[^./]+\.(?:jpg|jpeg|png|gif|webp|mp3|wav|m4a|mp4|mov|aac|ogg|ogv)$ {
+    autoindex off;
+    try_files $uri =404;
+    add_header X-Content-Type-Options nosniff always;
+}
+
+location ~* ^/(?:php/uploads|submissions_files|images/profilepictures|php/functions/images/profilepictures|old-site/images/profilepictures|old-site/php/images/profilepictures|episodes|songs/weeklyplaylist)(?:/|$) {
+    return 403;
+}
